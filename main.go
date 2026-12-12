@@ -14,12 +14,12 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/richardwilkes/toolbox/v2/errs"
-	"github.com/richardwilkes/toolbox/v2/xfilepath"
-	"github.com/richardwilkes/toolbox/v2/xflag"
-	"github.com/richardwilkes/toolbox/v2/xio"
-	"github.com/richardwilkes/toolbox/v2/xos"
-	"github.com/richardwilkes/toolbox/v2/xstrings"
+	"github.com/richardwilkes/toolbox/v3/errs"
+	"github.com/richardwilkes/toolbox/v3/xfilepath"
+	"github.com/richardwilkes/toolbox/v3/xflag"
+	"github.com/richardwilkes/toolbox/v3/xio"
+	"github.com/richardwilkes/toolbox/v3/xos"
+	"github.com/richardwilkes/toolbox/v3/xstrings"
 	"github.com/yookoala/realpath"
 	"golang.org/x/image/draw"
 )
@@ -91,7 +91,7 @@ func main() {
 		"Also process images files whose width or height is half of an exact multiple of the in_multiple value")
 	xflag.AddVersionFlags()
 	xflag.SetUsage(nil, "", "[path]...")
-	xflag.Parse()
+	xos.ExitIfErr(xflag.Parse())
 	paths := flag.Args()
 	opts.validate()
 
